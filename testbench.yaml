@@ -1,0 +1,13 @@
+providers:
+  - Dskripchenko\LaravelDebugbar\DebugbarServiceProvider
+  - Workbench\App\Providers\WorkbenchServiceProvider
+
+env:
+  APP_KEY: base64:AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=
+  APP_ENV: local
+  APP_DEBUG: true
+  DEBUGBAR_ENABLED: true
+  CACHE_STORE: file
+  SESSION_DRIVER: file
+  DB_CONNECTION: sqlite
+  DB_DATABASE: ":memory:"
