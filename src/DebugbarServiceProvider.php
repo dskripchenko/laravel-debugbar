@@ -47,15 +47,19 @@ final class DebugbarServiceProvider extends ServiceProvider
 
         $this->loadRoutesFrom(__DIR__.'/../routes/debugbar.php');
 
-        // Through the kernel, not the router alone: the kernel re-syncs its
-        // groups to the router, which would drop a middleware added only there.
-        $kernel = $this->app->make(Kernel::class);
-        foreach ((array) config('debugbar.middleware_groups', []) as $group) {
-            if ($kernel instanceof FoundationKernel) { // @phpstan-ignore instanceof.alwaysTrue
-                $kernel->appendMiddlewareToGroup((string) $group, CollectRequest::class);
-            } else {
+        // After every provider has booted: a group another provider defines in its
+        // own boot() (laravel-api's, for one) replaces whatever was added to it
+        // earlier. Both the kernel and the router are told, because the kernel
+        // re-syncs its groups to the router and would drop a push made on the router alone.
+        $this->app->booted(function () use ($router): void {
+            $kernel = $this->app->make(Kernel::class);
+            foreach ((array) config('debugbar.middleware_groups', []) as $group) {
+                // The kernel refuses a group it does not know; those live on the router only.
+                if ($kernel instanceof FoundationKernel && array_key_exists((string) $group, $kernel->getMiddlewareGroups())) { // @phpstan-ignore instanceof.alwaysTrue
+                    $kernel->appendMiddlewareToGroup((string) $group, CollectRequest::class);
+                }
                 $router->pushMiddlewareToGroup((string) $group, CollectRequest::class);
             }
-        }
+        });
     }
 }

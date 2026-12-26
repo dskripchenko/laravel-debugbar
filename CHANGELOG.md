@@ -5,6 +5,14 @@ All notable changes to this project are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.0.1] — 2026-12-26
+
+### Fixed
+
+- A middleware group that another provider defines in its own `boot()` (laravel-api's
+  `api-middleware-group`) replaced the collector the package had added to it, so those requests
+  were never profiled. The collector is now added after every provider has booted.
+
 ## [1.0.0] — 2026-12-26
 
 ### Added

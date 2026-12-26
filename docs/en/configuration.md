@@ -13,7 +13,7 @@ Publish with `php artisan vendor:publish --tag=debugbar-config`. The file is `co
 | `enabled` | `env('DEBUGBAR_ENABLED', false)` | Master switch. Off means no routes, no profiling, no injection. |
 | `path` | `_debugbar` | URL prefix of the panel's endpoints. Requests under it are never profiled. |
 | `route_middleware` | `['web']` | Middleware of the endpoints. They need the session for CSRF and the user. |
-| `middleware_groups` | `['web', 'api']` | Groups the collector is appended to. |
+| `middleware_groups` | `['web', 'api']` | Groups the collector is appended to, including groups other providers define themselves. |
 | `modes.<name>.available` | all `true`, `console` `false` | The ceiling. A mode that is not available cannot be switched on. |
 | `modes.<name>.default` | all `true`, `console` `false` | State until a different one is saved. |
 | `guards` | `null` | Guards to look for the user in; `null` means all of `auth.guards`. |
