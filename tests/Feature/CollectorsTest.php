@@ -49,9 +49,10 @@ final class CollectorsTest extends TestCase
         $this->assertSame(1, $s['queries']['duplicates'] > 0 ? 1 : 0);
         $this->assertSame(['********'], $s['queries']['items'][2]['bindings']);
 
-        $this->assertSame('careful', $s['logs']['items'][0]['message']);
-        $this->assertSame('********', $s['logs']['items'][0]['context']['token']);
-        $this->assertSame(1, $s['logs']['items'][0]['context']['x']);
+        $logged = array_values(array_filter($s['logs']['items'], static fn (array $i): bool => $i['message'] === 'careful'));
+        $this->assertCount(1, $logged);
+        $this->assertSame('********', $logged[0]['context']['token']);
+        $this->assertSame(1, $logged[0]['context']['x']);
 
         $this->assertSame('theme', $s['cookies']['request'][0]['name']);
         $this->assertSame('********', $s['cookies']['request'][0]['value']);

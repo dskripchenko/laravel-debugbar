@@ -1,6 +1,6 @@
 # dskripchenko/laravel-debugbar
 
-> 🌐 **English** · [Русский](docs/ru/README.md)
+> 🌐 **English** · [Русский](docs/ru/README.md) · [Deutsch](docs/de/README.md) · [中文](docs/zh/README.md)
 
 A role-aware debug panel for Laravel. It shows the SQL queries, the request metrics
 (status, timing, memory, route, headers), cookies, session, environment and
@@ -84,6 +84,13 @@ bindings of queries that mention them. Cookie values are masked unless
 While `DEBUGBAR_ENABLED` is true, every request in the configured middleware
 groups (`web`, `api`) is profiled, whoever sends it; the data is thrown away for visitors
 who may not view it. Keep the switch off where you do not need the panel.
+
+## Documentation
+
+- [Getting started](docs/en/getting-started.md)
+- [Usage](docs/en/usage.md)
+- [Configuration](docs/en/configuration.md)
+- [Security](docs/en/security.md)
 
 ## Development
 

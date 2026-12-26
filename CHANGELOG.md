@@ -5,10 +5,16 @@ All notable changes to this project are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [Unreleased]
+## [1.0.0] — 2026-12-26
 
 ### Added
 
+- Documentation in English, Russian, German and Chinese: getting started, usage,
+  configuration and security, with a test that every locale has every page, that
+  relative links resolve and that every config key and mode is documented.
+- CI (PHP 8.2-8.5 against Laravel 11-13, pint, phpstan, phpunit, widget syntax check,
+  `composer validate`) and a release workflow that publishes the GitHub release from
+  this file.
 - First version: floating widget, collectors (request, queries, cookies, session,
   environment, logs), a request store, per-ability access (callback, Gate,
   `hasAccess`), config-set and admin-switched modes, and a guarded tinker-like
