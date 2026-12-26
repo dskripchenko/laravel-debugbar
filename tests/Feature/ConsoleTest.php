@@ -46,6 +46,17 @@ final class ConsoleTest extends TestCase
         $this->assertSame(0, DB::table('admin_settings')->where('group', 'x')->count());
     }
 
+    public function test_the_time_limit_is_put_back_after_a_run(): void
+    {
+        $this->allow();
+        config(['debugbar.console.timeout' => 7]);
+        @set_time_limit(0);
+
+        $this->run_('1')->assertOk();
+
+        $this->assertSame('0', (string) ini_get('max_execution_time'));
+    }
+
     public function test_commit_needs_the_config_to_allow_it(): void
     {
         $this->allow();

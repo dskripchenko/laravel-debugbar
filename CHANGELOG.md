@@ -5,6 +5,14 @@ All notable changes to this project are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.0.2] — 2026-12-26
+
+### Fixed
+
+- The console set the PHP time limit for its run and left it set, so in a process that serves more
+  than one request (a test suite, a worker) the next requests were cut off by the console's limit.
+  The previous limit is now put back after every run.
+
 ## [1.0.1] — 2026-12-26
 
 ### Fixed

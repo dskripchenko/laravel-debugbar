@@ -34,6 +34,9 @@ final class ConsoleRunner
         $error = null;
         $ok = true;
 
+        // set_time_limit() outlives the call: in a process that serves more than one request (a test
+        // suite, a worker) the console's limit would cut off whatever runs next, so it is put back.
+        $previousLimit = (int) ini_get('max_execution_time');
         if ($limit > 0) {
             @set_time_limit($limit);
         }
@@ -57,6 +60,9 @@ final class ConsoleRunner
             ];
         }
         $output = (string) ob_get_clean();
+        if ($limit > 0) {
+            @set_time_limit($previousLimit);
+        }
 
         $rolledBack = false;
         if ($opened) {
