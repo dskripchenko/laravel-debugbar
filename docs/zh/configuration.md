@@ -17,6 +17,7 @@ translated_from: ../en/configuration.md
 | `middleware_groups` | `['web', 'api']` | 收集器附加到的中间件组。 |
 | `modes.<名称>.available` | 全部 `true`，`console` 为 `false` | 上限。不可用的模式无法开启。 |
 | `modes.<名称>.default` | 全部 `true`，`console` 为 `false` | 在保存其他状态之前的状态。 |
+| `modes_ttl` | `60` | 已保存的模式在缓存中保留的秒数，使请求不必读取数据表。`0` 表示每次都读取。保存或重置模式会立即清除缓存。 |
 | `guards` | `null` | 查找用户的 guard；`null` 表示 `auth.guards` 中的全部。 |
 | `permissions.view` / `console` / `manage` | `admin.system.debugbar.view` / `admin.system.debugbar.console` / `admin.settings.debugbar.update` | 用于 `hasAccess()` 的权限字符串。 |
 | `queries.slow_ms` | `100` | 达到或超过该耗时的查询会被标记。 |

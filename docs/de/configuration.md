@@ -17,6 +17,7 @@ Veröffentlichen mit `php artisan vendor:publish --tag=debugbar-config`. Die Dat
 | `middleware_groups` | `['web', 'api']` | Gruppen, an die der Collector angehängt wird. |
 | `modes.<name>.available` | alle `true`, `console` `false` | Die Obergrenze. Ein nicht verfügbarer Modus lässt sich nicht einschalten. |
 | `modes.<name>.default` | alle `true`, `console` `false` | Zustand, bis ein anderer gespeichert wird. |
+| `modes_ttl` | `60` | Sekunden, die gespeicherte Modi im Cache liegen, damit eine Anfrage die Tabelle nicht liest. `0` liest sie jedes Mal. Speichern und Zurücksetzen der Modi leert den Cache sofort. |
 | `guards` | `null` | Guards, in denen der Benutzer gesucht wird; `null` heißt alle aus `auth.guards`. |
 | `permissions.view` / `console` / `manage` | `admin.system.debugbar.view` / `admin.system.debugbar.console` / `admin.settings.debugbar.update` | Rechte-Strings für `hasAccess()`. |
 | `queries.slow_ms` | `100` | Eine Abfrage mit dieser Dauer oder länger wird markiert. |
