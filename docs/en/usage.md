@@ -65,6 +65,14 @@ In the config:
 `available` is the ceiling; `default` applies until someone saves a different state.
 The effective state is `DEBUGBAR_ENABLED && available && (saved ?? default)`.
 
+## Look and keyboard
+
+The panel takes its colours, corner radius and fonts from the UI system's CSS variables (`--uid-*`) of the page it sits in, so it follows the application's light and dark theme and its accent colour. On a page without those variables it uses its own light palette, or a dark one when the system asks for dark.
+
+- The panel is resized by dragging its top edge (or with the arrow keys on it) and remembers the height. Double-click the edge, or use the button in the corner, to fill the screen. `Esc` closes it.
+- The tabs show counts; a dot marks slow or repeated queries and logged errors. The filter field narrows the rows of the open tab, and the queries can be put in the order of the slowest first.
+- Keys typed in the panel (the console, the filter) are not passed to the page, so the application's own shortcuts do not fire while you type.
+- What was typed in the console and its last output stay when you switch tabs.
 ## Your own check
 
 ```php

@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Debugbar workbench</title>
+<link data-kit rel="stylesheet" href="uid-tokens.css">
+<style>
+  /* A stand-in application page so the panel is judged on a real background. */
+  html, body { margin: 0; height: 100%; }
+  body { font-family: var(--uid-font-family-sans, system-ui, sans-serif); font-size: 14px; background: var(--uid-surface-base, #fff); color: var(--uid-text-primary, #111); }
+  .shell { display: grid; grid-template-columns: 220px 1fr; height: 100%; }
+  .side { background: var(--uid-surface-raised, #fff); border-right: 1px solid var(--uid-border-subtle, #ddd); padding: 16px; }
+  .side b { display: block; margin-bottom: 16px; }
+  .side div { padding: 6px 8px; border-radius: 6px; color: var(--uid-text-secondary, #666); }
+  .side div.on { background: var(--uid-accent-subtle, #eee); color: var(--uid-accent-text, #111); }
+  main { padding: 24px; overflow: auto; }
+  h1 { font-size: 20px; margin: 0 0 16px; }
+  .card { background: var(--uid-surface-raised, #fff); border: 1px solid var(--uid-border-subtle, #ddd); border-radius: 10px; padding: 16px; margin-bottom: 12px; }
+  .hint { position: fixed; top: 8px; right: 12px; font-size: 12px; color: var(--uid-text-secondary, #666); }
+</style>
+</head>
+<body>
+<div class="shell">
+  <aside class="side"><b>Tracker</b><div class="on">Tasks</div><div>Boards</div><div>Projects</div><div>Releases</div><div>Docs</div></aside>
+  <main>
+    <h1>Task TRK-1001</h1>
+    <div class="card">A page of the application. The panel lives at the bottom edge.</div>
+    <div class="card">Another block of content to scroll under the panel.</div>
+    <div class="card">And one more.</div>
+    <div class="card">Last.</div>
+  </main>
+</div>
+<div class="hint">?theme=light|dark|none &amp; role=admin|viewer|noconsole &amp; state=normal|empty|error|many|slow</div>
+<script>window.__keys = 0; window.addEventListener('keydown', function () { window.__keys++; });</script>
+<script src="mock.js"></script>
+<script src="../resources/dist/debugbar.js" data-debugbar='{"base":"/_debugbar","csrf":"workbench","id":"r1"}' defer></script>
+</body>
+</html>
