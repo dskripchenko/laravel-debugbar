@@ -16,3 +16,4 @@
 /workbench             export-ignore
 /tests                 export-ignore
 /docs                  export-ignore
+/design               export-ignore

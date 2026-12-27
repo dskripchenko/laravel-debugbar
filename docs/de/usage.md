@@ -66,6 +66,14 @@ In der Konfiguration:
 `available` ist die Obergrenze; `default` gilt, bis jemand einen anderen Zustand speichert. Der tatsächliche Zustand ist
 `DEBUGBAR_ENABLED && available && (gespeichert ?? default)`.
 
+## Aussehen und Tastatur
+
+Das Panel übernimmt Farben, Eckenradius und Schriften aus den CSS-Variablen des UI-Systems (`--uid-*`) der Seite, auf der es sitzt, und folgt so dem hellen und dunklen Design der Anwendung und ihrer Akzentfarbe. Auf einer Seite ohne diese Variablen nutzt es eine eigene helle Palette, bei einer Dunkel-Vorgabe des Systems eine dunkle.
+
+- Die Größe ändert sich durch Ziehen der Oberkante (oder mit den Pfeiltasten darauf) und wird gemerkt. Doppelklick auf die Kante oder die Schaltfläche in der Ecke füllt den Bildschirm. `Esc` schließt das Panel.
+- Die Tabs zeigen Zähler; ein Punkt markiert langsame oder wiederholte Abfragen und protokollierte Fehler. Das Filterfeld grenzt die Zeilen des offenen Tabs ein, die Abfragen lassen sich nach Dauer sortieren.
+- Im Panel getippte Tasten (Konsole, Filter) gehen nicht an die Seite, die eigenen Tastenkürzel der Anwendung greifen beim Tippen also nicht.
+- Was in der Konsole getippt wurde und ihre letzte Ausgabe bleiben beim Wechsel der Tabs erhalten.
 ## Eigene Prüfung
 
 ```php
