@@ -5,6 +5,12 @@ All notable changes to this project are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.1.1] — Unreleased
+
+### Fixed
+
+- The modes saved in the `admin_settings` table were read on every request, including pages that never show the panel (the application shell, guests): a table check and a query, and a database connection opened just for that. They are now cached for `modes_ttl` seconds (default 60, `0` reads every time) and the cache is cleared when the modes are saved or reset. If the cache is down, the table is read as before.
+
 ## [1.1.0] — 2026-12-27
 
 ### Changed

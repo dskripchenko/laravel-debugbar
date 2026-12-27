@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Dskripchenko\LaravelDebugbar\Support;
 
+use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Schema;
 use Throwable;
@@ -15,6 +16,8 @@ use Throwable;
 final class Modes
 {
     public const GROUP = 'debugbar';
+
+    private const CACHE_KEY = 'debugbar:modes';
 
     public const NAMES = ['panel', 'request', 'queries', 'cookies', 'session', 'environment', 'logs', 'console'];
 
@@ -71,12 +74,17 @@ final class Modes
                 ['value' => json_encode((bool) $on), 'updated_at' => now(), 'created_at' => now()],
             );
         }
-        $this->overrides = null;
+        $this->flush();
     }
 
     public function flush(): void
     {
         $this->overrides = null;
+        try {
+            Cache::forget(self::CACHE_KEY);
+        } catch (Throwable) {
+            // No cache to clear: the next read goes to the table.
+        }
     }
 
     /**
@@ -87,24 +95,44 @@ final class Modes
         if ($this->overrides !== null) {
             return $this->overrides;
         }
-        $this->overrides = [];
+        // Every request asks for the modes before it is known who sends it, so a guest's or a
+        // static page's request must not cost the database (a connection, then two queries).
+        $ttl = (int) config('debugbar.modes_ttl', 60);
+        if ($ttl <= 0) {
+            return $this->overrides = $this->load();
+        }
+        try {
+            $stored = Cache::remember(self::CACHE_KEY, $ttl, fn (): array => $this->load());
+        } catch (Throwable) {
+            $stored = $this->load();
+        }
+
+        return $this->overrides = $stored;
+    }
+
+    /**
+     * @return array<string, bool>
+     */
+    private function load(): array
+    {
+        $overrides = [];
         if (! $this->storable()) {
-            return $this->overrides;
+            return $overrides;
         }
         try {
             $rows = DB::table('admin_settings')
                 ->where('group', self::GROUP)->whereNull('owner_type')->whereNull('owner_id')
                 ->get(['key', 'value']);
         } catch (Throwable) {
-            return $this->overrides;
+            return $overrides;
         }
         foreach ($rows as $row) {
             $mode = (string) $row->key;
             if (in_array($mode, self::NAMES, true)) {
-                $this->overrides[$mode] = filter_var(json_decode((string) $row->value, true), FILTER_VALIDATE_BOOLEAN);
+                $overrides[$mode] = filter_var(json_decode((string) $row->value, true), FILTER_VALIDATE_BOOLEAN);
             }
         }
 
-        return $this->overrides;
+        return $overrides;
     }
 }

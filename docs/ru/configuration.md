@@ -17,6 +17,7 @@ translated_from: ../en/configuration.md
 | `middleware_groups` | `['web', 'api']` | Группы, в которые добавляется сборщик. |
 | `modes.<имя>.available` | все `true`, `console` `false` | Потолок. Недоступный режим включить нельзя. |
 | `modes.<имя>.default` | все `true`, `console` `false` | Состояние, пока не сохранено другое. |
+| `modes_ttl` | `60` | Секунды, которые сохранённые режимы лежат в кеше, чтобы запрос не читал таблицу. `0` читает её каждый раз. Сохранение и сброс режимов сразу очищают кеш. |
 | `guards` | `null` | Guard'ы, где искать пользователя; `null` — все из `auth.guards`. |
 | `permissions.view` / `console` / `manage` | `admin.system.debugbar.view` / `admin.system.debugbar.console` / `admin.settings.debugbar.update` | Строки прав для `hasAccess()`. |
 | `queries.slow_ms` | `100` | Запрос не быстрее этого помечается как медленный. |

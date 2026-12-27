@@ -16,6 +16,7 @@ Publish with `php artisan vendor:publish --tag=debugbar-config`. The file is `co
 | `middleware_groups` | `['web', 'api']` | Groups the collector is appended to, including groups other providers define themselves. |
 | `modes.<name>.available` | all `true`, `console` `false` | The ceiling. A mode that is not available cannot be switched on. |
 | `modes.<name>.default` | all `true`, `console` `false` | State until a different one is saved. |
+| `modes_ttl` | `60` | Seconds the saved modes are kept in the cache, so a request does not read the table. `0` reads it every time. Saving or resetting the modes clears the cache at once. |
 | `guards` | `null` | Guards to look for the user in; `null` means all of `auth.guards`. |
 | `permissions.view` / `console` / `manage` | `admin.system.debugbar.view` / `admin.system.debugbar.console` / `admin.settings.debugbar.update` | Permission strings for `hasAccess()`. |
 | `queries.slow_ms` | `100` | A query this slow or slower is marked. |

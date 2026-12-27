@@ -28,6 +28,14 @@ return [
     'middleware_groups' => ['web', 'api'],
 
     /*
+     * Seconds the stored modes are kept in the cache, so a request does not ask the
+     * database for them (they are asked for on every request, before the viewer is
+     * known). A change made in the panel is seen at once; one made on the admin
+     * settings page, within this time. 0 reads the table on every request.
+     */
+    'modes_ttl' => 60,
+
+    /*
      * The modes. 'available' is the ceiling the config sets: a mode that is
      * not available can not be switched on from anywhere. 'default' is the
      * state until someone changes it in the admin settings (or through the
