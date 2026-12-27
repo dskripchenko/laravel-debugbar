@@ -181,7 +181,10 @@
     '.row{display:grid;grid-template-columns:auto 1fr;gap:10px;padding:8px 0;border-bottom:1px solid var(--d-line);align-items:start}.row:last-child{border-bottom:0}',
     '.row .ctx{margin-top:2px;color:var(--d-mute);font:12px var(--d-mono);word-break:break-word}',
     '.tbl{width:100%;border-collapse:collapse}.tbl th{padding:6px 10px;text-align:left;font:600 11px var(--d-sans);letter-spacing:.06em;text-transform:uppercase;color:var(--d-mute);border-bottom:1px solid var(--d-line)}',
-    '.tbl td{padding:6px 10px;vertical-align:top;border-bottom:1px solid var(--d-line);word-break:break-word}.tbl td.v{font:12px var(--d-mono)}',
+    '.tbl td{padding:6px 10px;vertical-align:middle;border-bottom:1px solid var(--d-line);word-break:break-word}.tbl td.v{font:12px var(--d-mono)}.tbl td.dim{color:var(--d-mute)}',
+    '.tbl.fixed{table-layout:fixed;min-width:640px}.tbl .brk{word-break:break-all}',
+    '.tbl tr.grp th{padding:14px 10px 6px;border-bottom:0;background:none}.tbl tr.grp th .chip{margin-left:8px;vertical-align:middle}.tbl tbody:first-of-type tr.grp th{padding-top:8px}',
+    '.scrollx{overflow-x:auto}',
     /* modes */
     '.mode{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--d-line)}.mode .tx{flex:1}.mode .tx b{display:block;text-transform:capitalize}.mode .tx span{color:var(--d-mute);font-size:12px}',
     '.sw{position:relative;width:36px;height:20px;padding:0;background:var(--d-line2);border:0;border-radius:9999px;transition:background .12s}.sw::after{content:"";position:absolute;top:2px;left:2px;width:16px;height:16px;border-radius:50%;background:var(--d-bg);box-shadow:0 1px 2px rgb(0 0 0/.3);transition:transform .12s}',
@@ -374,16 +377,24 @@
     },
     cookies: function (d) {
       var c = d.sections.cookies; if (!c) return off();
-      function tbl(rows) {
-        rows = rows.filter(function (r) { return matches(r.name + ' ' + r.value); });
-        if (!rows.length) return el('div', { class: 'note', text: 'None' });
-        return el('table', { class: 'tbl' }, [el('thead', {}, [el('tr', {}, ['Name', 'Value', 'Size', 'Flags'].map(function (h) { return el('th', { text: h }); }))]),
-          el('tbody', {}, rows.map(function (r) {
-            var flags = el('td', {}, [el('div', { class: 'pills' }, (r.flags || []).map(function (f) { return chip(f, 'neutral'); }).concat(r.expires ? [chip(r.expires, 'neutral mono')] : []))]);
-            return el('tr', {}, [el('td', { class: 'v', text: r.name }), el('td', { class: 'v', text: r.value }), el('td', { class: 'v', text: r.size + ' B' }), flags]);
-          }))]);
-      }
-      return el('div', {}, [section('Sent by the browser', tbl(c.request), c.request.length), section('Set by the response', tbl(c.response), c.response.length)]);
+      // One table for both directions, so the columns line up and the head is written once.
+      var groups = [['Sent by the browser', c.request, false], ['Set by the response', c.response, true]].map(function (g) {
+        return [g[0], g[1].filter(function (r) { return matches(r.name + ' ' + r.value); }), g[1].length, g[2]];
+      });
+      if (!groups[0][1].length && !groups[1][1].length) return c.request.length + c.response.length ? none() : el('div', { class: 'empty' }, [el('b', { text: 'No cookies in this request' })]);
+      var cols = el('colgroup', {}, ['22%', 'auto', '72px', '150px', '24%'].map(function (w) { return el('col', { style: 'width:' + w }); }));
+      var head = el('thead', {}, [el('tr', {}, ['Name', 'Value', 'Size', 'Expires', 'Flags'].map(function (h) { return el('th', { text: h }); }))]);
+      var bodies = groups.filter(function (g) { return g[1].length; }).map(function (g) {
+        var rows = [el('tr', { class: 'grp' }, [el('th', { colspan: '5' }, [g[0], chip(String(g[2]), 'neutral')])])];
+        g[1].forEach(function (r) {
+          // A browser sends only name and value; flags and expiry belong to what the response sets.
+          var expires = !g[3] ? '' : r.expires || 'session';
+          var flags = el('div', { class: 'pills' }, (r.flags || []).map(function (f) { return chip(f, 'neutral'); }));
+          rows.push(el('tr', {}, [el('td', { class: 'v', text: r.name }), el('td', { class: 'v brk', text: r.value }), el('td', { class: 'v', text: r.size + ' B' }), el('td', { class: 'v dim', text: expires }), el('td', {}, [flags])]));
+        });
+        return el('tbody', {}, rows);
+      });
+      return el('div', { class: 'scrollx' }, [el('table', { class: 'tbl fixed' }, [cols, head].concat(bodies))]);
     },
     session: function (d) {
       var s = d.sections.session; if (!s) return off();
